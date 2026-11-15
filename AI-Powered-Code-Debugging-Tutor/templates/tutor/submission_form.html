@@ -1,0 +1,13 @@
+{% extends 'tutor/base.html' %}
+{% block title %}New submission · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'home' %}">← Back to submissions</a><section class="form-heading"><p class="eyebrow">SAVE YOUR WORK</p><h1>New code submission</h1><p class="muted">Choose a language, add your code, and note the test cases you want to try.</p></section>
+<form method="post" class="submission-form">{% csrf_token %}{% if form.non_field_errors %}<div class="error-box">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="field"><label for="{{ form.title.id_for_label }}">Problem or submission name</label>{{ form.title }}{{ form.title.errors }}</div>
+  <div class="field"><label for="{{ form.language.id_for_label }}">Programming language</label>{{ form.language }}{{ form.language.errors }}</div>
+  <div class="field"><div class="label-row"><label for="{{ form.code.id_for_label }}">Your code</label><span>Not executed</span></div>{{ form.code }}{{ form.code.errors }}</div>
+  <div class="field"><label for="{{ form.test_cases.id_for_label }}">Additional test notes <span class="optional">Optional</span></label>{{ form.test_cases }}<small>{{ form.test_cases.help_text }}</small>{{ form.test_cases.errors }}</div>
+  {% include 'tutor/_test_case_formset.html' %}
+  <div class="form-actions"><a class="button secondary" href="{% url 'home' %}">Cancel</a><button class="button" type="submit">Save submission</button></div>
+</form>
+{% endblock %}

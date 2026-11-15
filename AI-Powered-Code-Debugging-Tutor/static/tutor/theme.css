@@ -1,0 +1,101 @@
+/* Shared dark theme overrides. The theme.js button sets body[data-theme]. */
+body[data-theme="dark"] {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+body[data-theme="dark"] .topbar,
+body[data-theme="dark"] .submission-card,
+body[data-theme="dark"] .detail-panel,
+body[data-theme="dark"] .submission-form,
+body[data-theme="dark"] .empty-state,
+body[data-theme="dark"] .auth-card {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body[data-theme="dark"] .muted,
+body[data-theme="dark"] .back-link,
+body[data-theme="dark"] .card-top time,
+body[data-theme="dark"] .card-bottom,
+body[data-theme="dark"] .saved-label,
+body[data-theme="dark"] .account-name,
+body[data-theme="dark"] .auth-switch {
+  color: #aab4c3;
+}
+
+body[data-theme="dark"] .code-preview {
+  color: #b8c2d1;
+}
+
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea {
+  background: #111827;
+  border-color: #4b5563;
+  color: #e5e7eb;
+}
+
+body[data-theme="dark"] .field #id_code {
+  background: #111827;
+}
+
+body[data-theme="dark"] .test-block {
+  background: #17202b;
+  border-color: #374151;
+  color: #e6edf3;
+}
+
+body[data-theme="dark"] .card-bottom,
+body[data-theme="dark"] .form-actions,
+body[data-theme="dark"] footer,
+body[data-theme="dark"] .delete-actions {
+  border-color: #374151;
+}
+
+body[data-theme="dark"] footer {
+  color: #9ca3af;
+}
+
+body[data-theme="dark"] .theme-toggle,
+body[data-theme="dark"] .button.secondary {
+  background: #1f2937;
+  border-color: #4b5563;
+  color: #e5e7eb;
+}
+
+body[data-theme="dark"] .logout-button {
+  background: var(--accent, #16865d);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .language {
+  background: #12372b;
+  color: #8ce0b7;
+}
+
+body[data-theme="dark"] .empty-icon,
+body[data-theme="dark"] .brand-mark {
+  background: #12372b;
+  color: #8ce0b7;
+}
+
+.logout-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent, #16865d);
+  color: #ffffff;
+  font: 600 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: var(--accent-hover, #10734f);
+  color: #ffffff;
+}

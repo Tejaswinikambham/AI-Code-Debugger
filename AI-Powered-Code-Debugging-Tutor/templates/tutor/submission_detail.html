@@ -1,0 +1,35 @@
+{% extends 'tutor/base.html' %}
+{% block title %}{{ submission.title }} · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'home' %}">← Back to submissions</a>
+<section class="detail-heading">
+  <div>
+    <p class="eyebrow">SUBMISSION DETAILS</p>
+    <h1>{{ submission.title }}</h1>
+    <p class="muted">{{ submission.get_language_display }} <span class="dot">·</span> Saved {{ submission.created_at|date:"M j, Y · g:i A" }}</p>
+  </div>
+  <div class="submission-actions">
+    <a class="button secondary" href="{% url 'submission_edit' submission.pk %}">Edit</a>
+    <a class="button danger" href="{% url 'submission_delete' submission.pk %}">Delete</a>
+  </div>
+</section>
+<section class="detail-panel"><div class="panel-heading"><h2>Source code</h2><span class="language">{{ submission.get_language_display }}</span></div><pre class="code-block"><code>{{ submission.code }}</code></pre></section>
+{% if submission.test_cases %}
+<section class="detail-panel"><div class="panel-heading"><h2>Additional notes</h2><span class="saved-label">Saved with submission</span></div><pre class="test-block">{{ submission.test_cases }}</pre></section>
+{% endif %}
+<section class="detail-panel">
+  <div class="panel-heading"><h2>Structured test cases</h2><span class="saved-label">Input and expected output</span></div>
+  {% for case in submission.test_cases_list.all %}
+    <article class="test-case-row">
+      <h3>Test case {{ forloop.counter }}</h3>
+      <p><strong>Input</strong></p>
+      <pre class="test-block">{{ case.input_data }}</pre>
+      <p><strong>Expected output</strong></p>
+      <pre class="test-block">{{ case.expected_output }}</pre>
+    </article>
+  {% empty %}
+    <p class="muted">No structured test cases have been added.</p>
+  {% endfor %}
+  <p class="notice">These cases are saved for review. This version does not run code or compare results.</p>
+</section>
+{% endblock %}

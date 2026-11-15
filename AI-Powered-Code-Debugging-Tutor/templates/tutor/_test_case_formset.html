@@ -1,0 +1,48 @@
+<section class="test-case-editor" id="test-case-formset" data-prefix="{{ test_case_formset.prefix }}">
+  <div class="test-case-editor-heading">
+    <div>
+      <h2>Structured test cases</h2>
+      <p class="muted">For each case, enter an input and the output you expect.</p>
+    </div>
+  </div>
+  {{ test_case_formset.management_form }}
+  {{ test_case_formset.non_form_errors }}
+  <div class="test-case-list" id="test-case-list">
+    {% for case_form in test_case_formset %}
+      <article class="test-case-row">
+        <h3>Test case {{ forloop.counter }}</h3>
+        {{ case_form.id }}
+        <div class="field">
+          <label for="{{ case_form.input_data.id_for_label }}">Input</label>
+          {{ case_form.input_data }}{{ case_form.input_data.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ case_form.expected_output.id_for_label }}">Expected output</label>
+          {{ case_form.expected_output }}{{ case_form.expected_output.errors }}
+        </div>
+        <div class="test-case-controls">
+          <label class="remove-test-case">{{ case_form.DELETE }} <span>Remove this case</span></label>
+          <button class="button secondary add-test-case" type="button">＋ Add case below</button>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <template id="empty-test-case-template">
+    <article class="test-case-row">
+      <h3>Additional test case</h3>
+      {{ test_case_formset.empty_form.id }}
+      <div class="field">
+        <label for="{{ test_case_formset.empty_form.input_data.id_for_label }}">Input</label>
+        {{ test_case_formset.empty_form.input_data }}
+      </div>
+      <div class="field">
+        <label for="{{ test_case_formset.empty_form.expected_output.id_for_label }}">Expected output</label>
+        {{ test_case_formset.empty_form.expected_output }}
+      </div>
+      <div class="test-case-controls">
+        <label class="remove-test-case">{{ test_case_formset.empty_form.DELETE }} <span>Remove this case</span></label>
+        <button class="button secondary add-test-case" type="button">＋ Add case below</button>
+      </div>
+    </article>
+  </template>
+</section>

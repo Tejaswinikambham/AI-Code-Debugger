@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Debugging Tutor{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tutor/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'tutor/accounts.css' %}">
+  <link rel="stylesheet" href="{% static 'tutor/submissions.css' %}">
+  <link rel="stylesheet" href="{% static 'tutor/test_cases.css' %}">
+  <link rel="stylesheet" href="{% static 'tutor/theme.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">{ }</span> Debugging Tutor</a>
+    <div class="header-actions">
+      {% if request.user.is_authenticated %}
+        {% if request.resolver_match.url_name != "home" %}<a class="nav-link" href="{% url 'home' %}">My submissions</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+          {% csrf_token %}<button class="nav-link logout-button" type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a class="nav-link" href="{% url 'login' %}">Log in</a>
+        <a class="nav-link" href="{% url 'signup' %}">Create account</a>
+      {% endif %}
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+    </div>
+  </header>
+  <main class="page">{% block content %}{% endblock %}</main>
+  <footer>Save your work and test ideas. Code is stored for review and is not executed.</footer>
+  <script src="{% static 'tutor/theme.js' %}"></script>
+  <script src="{% static 'tutor/test_cases.js' %}"></script>
+</body>
+</html>

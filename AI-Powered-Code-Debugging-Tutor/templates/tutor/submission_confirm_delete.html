@@ -1,0 +1,15 @@
+{% extends 'tutor/base.html' %}
+{% block title %}Delete {{ submission.title }} · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'submission_detail' submission.pk %}">← Back to submission</a>
+<section class="auth-card delete-card">
+  <p class="eyebrow">DELETE SUBMISSION</p>
+  <h1>Delete “{{ submission.title }}”?</h1>
+  <p class="muted">This will permanently remove this submission and its saved test cases.</p>
+  <form method="post" class="delete-actions">
+    {% csrf_token %}
+    <a class="button secondary" href="{% url 'submission_detail' submission.pk %}">Keep submission</a>
+    <button class="button delete-button" type="submit">Delete permanently</button>
+  </form>
+</section>
+{% endblock %}

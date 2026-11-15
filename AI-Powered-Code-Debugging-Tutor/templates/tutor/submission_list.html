@@ -1,0 +1,7 @@
+{% extends 'tutor/base.html' %}
+{% block title %}My submissions · Debugging Tutor{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Hellooo {{ request.user.username }}!</h1><p class="muted">Your code submissions are saved here, along with your test case ideas.</p></div><a class="button" href="{% url 'submission_create' %}">＋ New submission</a></section>
+{% if submissions %}<section class="submission-list" aria-label="Submission history">{% for submission in submissions %}<a class="submission-card" href="{% url 'submission_detail' submission.pk %}"><div class="card-top"><span class="language">{{ submission.get_language_display }}</span><time>{{ submission.created_at|date:"M j, Y · g:i A" }}</time></div><h2>{{ submission.title }}</h2><p class="code-preview">{{ submission.code|truncatechars:140 }}</p><div class="card-bottom"><span>{% if submission.test_cases %}Test cases saved{% else %}No test cases yet{% endif %}</span><span class="arrow">View submission →</span></div></a>{% endfor %}</section>
+{% else %}<section class="empty-state"><div class="empty-icon">{ }</div><h2>Your history starts here</h2><p>Save your first code submission and add test cases to keep your thinking organized.</p><a class="button" href="{% url 'submission_create' %}">Create a submission</a></section>{% endif %}
+{% endblock %}
