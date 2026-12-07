@@ -4,7 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 from django.forms import BaseInlineFormSet, inlineformset_factory
 
-from .models import CodeSubmission, SubmissionTestCase
+from .models import CodeSubmission, StudentLearningProfile, SubmissionTestCase
 
 
 class StudentCreationForm(UserCreationForm):
@@ -40,6 +40,26 @@ class CodeSubmissionForm(forms.ModelForm):
         return code
 
 
+class StudentLearningProfileForm(forms.ModelForm):
+    class Meta:
+        model = StudentLearningProfile
+        fields = ["learning_goal", "experience_level", "hint_style"]
+        labels = {
+            "learning_goal": "What are you working toward?",
+            "experience_level": "Your current coding level",
+            "hint_style": "How should the tutor guide you?",
+        }
+        widgets = {
+            "learning_goal": forms.TextInput(attrs={
+                "placeholder": "For example: get comfortable with loops and arrays",
+                "maxlength": 300,
+            }),
+        }
+        help_texts = {
+            "learning_goal": "Optional. The tutor uses this to tailor future hints.",
+        }
+
+
 class BaseSubmissionTestCaseFormSet(BaseInlineFormSet):
     def clean(self):
         super().clean()
@@ -50,8 +70,8 @@ class BaseSubmissionTestCaseFormSet(BaseInlineFormSet):
                 continue
             input_data = form.cleaned_data.get("input_data", "").strip()
             expected_output = form.cleaned_data.get("expected_output", "").strip()
-            if bool(input_data) != bool(expected_output):
-                raise ValidationError("For each test case, provide both input and expected output.")
+            if input_data and not expected_output:
+                raise ValidationError("Add an expected output for each test case that has input.")
 
 
 SubmissionTestCaseFormSet = inlineformset_factory(

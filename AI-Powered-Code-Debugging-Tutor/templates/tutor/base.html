@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="{% static 'tutor/submissions.css' %}">
   <link rel="stylesheet" href="{% static 'tutor/test_cases.css' %}">
   <link rel="stylesheet" href="{% static 'tutor/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'tutor/execution.css' %}">
 </head>
 <body>
   <header class="topbar">
@@ -28,7 +29,7 @@
     </div>
   </header>
   <main class="page">{% block content %}{% endblock %}</main>
-  <footer>Save your work and test ideas. Code is stored for review and is not executed.</footer>
+  <footer>Save your work and test ideas. Code runs only when you choose Run code.</footer>
   <script src="{% static 'tutor/theme.js' %}"></script>
   <script src="{% static 'tutor/test_cases.js' %}"></script>
 </body>

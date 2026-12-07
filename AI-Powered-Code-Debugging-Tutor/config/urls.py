@@ -28,4 +28,11 @@ urlpatterns = [
     path("submissions/<int:pk>/", views.submission_detail, name="submission_detail"),
     path("submissions/<int:pk>/edit/", views.submission_edit, name="submission_edit"),
     path("submissions/<int:pk>/delete/", views.submission_delete, name="submission_delete"),
+    path("submissions/<int:pk>/run/", views.submission_run, name="submission_run"),
+    path("submissions/<int:pk>/tutor/profile/", views.submission_profile_save, name="submission_profile_save"),
+path(
+    "submissions/<int:pk>/chat/",
+    views.submission_chat,
+    name="submission_chat",
+),
 ]
