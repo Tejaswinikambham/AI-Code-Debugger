@@ -1,0 +1,36 @@
+{% extends 'tutor/base.html' %}
+{% block title %}Saved problems · {{ folder.name }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'folder_detail' folder.pk %}">← Back to {{ folder.name }}</a>
+<section class="form-heading">
+  <p class="eyebrow">{{ folder.name }}</p>
+  <h1>Saved problems</h1>
+  <p class="muted">Choose a problem to view its code, run results, and tutor chat.</p>
+</section>
+
+{% if submissions %}
+  <section class="submission-list" aria-label="Saved problems in this folder">
+    {% for submission in submissions %}
+      <a class="submission-card" href="{% url 'submission_detail' submission.pk %}">
+        <div class="card-top">
+          <span class="language">{{ submission.get_language_display }}</span>
+          <time>{{ submission.created_at|date:"M j, Y · g:i A" }}</time>
+        </div>
+        <h2>{{ submission.title }}</h2>
+        <p class="code-preview">{{ submission.code|truncatechars:140 }}</p>
+        <div class="card-bottom">
+          <span>{% if submission.test_cases_list.exists %}Test cases saved{% else %}No test cases yet{% endif %}</span>
+          <span class="arrow">Open problem →</span>
+        </div>
+      </a>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="empty-state">
+    <div class="empty-icon">{ }</div>
+    <h2>No problems saved here yet</h2>
+    <p>Add a problem to this folder to see it in this list.</p>
+    <a class="button" href="{% url 'submission_create' %}?folder={{ folder.pk }}">＋ Add problem</a>
+  </section>
+{% endif %}
+{% endblock %}

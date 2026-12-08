@@ -23,6 +23,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
 ]
+
 ROOT_URLCONF = "config.urls"
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -47,8 +48,35 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "login"
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-DEFAULT_FROM_EMAIL = "Debugging Tutor <noreply@localhost>"
+
+BREVO_SMTP_LOGIN = os.environ.get("BREVO_SMTP_LOGIN", "")
+BREVO_SMTP_KEY = os.environ.get("BREVO_SMTP_KEY", "")
+BREVO_SENDER = os.environ.get("BREVO_SENDER", "")
+
+if BREVO_SMTP_LOGIN and BREVO_SMTP_KEY and BREVO_SENDER:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": "smtp-relay.brevo.com",
+                "port": 587,
+                "username": BREVO_SMTP_LOGIN,
+                "password": BREVO_SMTP_KEY,
+                "use_tls": True,
+                "timeout": 10,
+            },
+        },
+    }
+    DEFAULT_FROM_EMAIL = BREVO_SENDER
+else:
+    # Keep reset emails visible in the terminal until Brevo credentials are set.
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
+    DEFAULT_FROM_EMAIL = "Debugging Tutor <noreply@localhost>"
+
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:3b")
 OLLAMA_NUM_CTX = int(os.environ.get("OLLAMA_NUM_CTX", "16384"))

@@ -1,0 +1,37 @@
+{% extends 'tutor/base.html' %}
+{% block title %}All saved problems · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'home' %}">← Back to workspace</a>
+<section class="form-heading">
+  <p class="eyebrow">YOUR WORKSPACE</p>
+  <h1>All saved problems</h1>
+  <p class="muted">Every independent submission and folder problem in one list.</p>
+</section>
+
+{% if submissions %}
+  <section class="submission-list" aria-label="All saved problems">
+    {% for submission in submissions %}
+      <a class="submission-card" href="{% url 'submission_detail' submission.pk %}">
+        <div class="card-top">
+          <span class="language">{{ submission.get_language_display }}</span>
+          <time>{{ submission.created_at|date:"M j, Y · g:i A" }}</time>
+        </div>
+        <h2>{{ submission.title }}</h2>
+        {% if submission.folder %}<p class="saved-label">Folder: {{ submission.folder.name }}</p>{% else %}<p class="saved-label">Independent problem</p>{% endif %}
+        <p class="code-preview">{{ submission.code|truncatechars:140 }}</p>
+        <div class="card-bottom">
+          <span>{% if submission.test_cases_list.exists %}Test cases saved{% else %}No test cases yet{% endif %}</span>
+          <span class="arrow">Open problem →</span>
+        </div>
+      </a>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="empty-state">
+    <div class="empty-icon">{ }</div>
+    <h2>No saved problems yet</h2>
+    <p>Add an independent problem or create a topic folder to get started.</p>
+    <a class="button" href="{% url 'submission_create' %}">＋ New submission</a>
+  </section>
+{% endif %}
+{% endblock %}

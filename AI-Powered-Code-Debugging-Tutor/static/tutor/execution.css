@@ -29,6 +29,26 @@
 .status-failed,.status-runtime_error,.status-timed_out,.status-infrastructure_error{background:#fff0ed;color:#a32920}
 .result-label{font-size:12px;font-weight:700;margin:12px 0 6px}
 .run-error-text{font-size:13px;color:#a32920;white-space:pre-wrap}
+.tutor-chat-log{display:grid;gap:12px;max-height:480px;overflow-y:auto;margin:18px 0;padding:4px}
+.chat-message{max-width:88%;padding:12px 15px;border:1px solid #e6eaf0;border-radius:12px;background:#f7f9fb}
+.chat-message p{margin:6px 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message time{display:block;color:#8992a1;font-size:11px;margin-top:5px}
+.chat-student{justify-self:end;background:#e8f2ee;border-color:#c8e4d6}
+.chat-tutor{justify-self:start}
+.chat-context{display:block;color:#778194;font-size:11px;margin-top:3px}
+.chat-empty{color:#778194;padding:18px 4px}
+.tutor-chat-form label{display:block;margin:12px 0 7px;font-size:13px;font-weight:600}
+.tutor-chat-form textarea,.tutor-chat-form select{display:block;width:100%;border:1px solid #dce1e8;border-radius:8px;background:#fff;padding:12px;font:14px/1.5 'DM Sans',sans-serif;color:#1c2434}
+.tutor-chat-form textarea{resize:vertical}
+.chat-form-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.chat-form-footer small{color:#8992a1}
+.tutor-button{background:#16865d}
+.tutor-button:hover{background:#10734f}
+/* Run, Edit, Delete use outlined green text in the submission header. */
+.submission-actions .button{background:#fff;color:#16865d;border:1px solid #dce1e8}
+.submission-actions .button:hover{background:#f0f8f4;color:#10734f;border-color:#9acdb8}
+body[data-theme="dark"] .submission-actions .button,body[data-theme="dark"] .submission-actions .button.secondary,body[data-theme="dark"] .submission-actions .button.danger,body[data-theme="dark"] .submission-actions .run-button{background:#1f2937;color:#8ce0b7;border-color:#4b5563}
+body[data-theme="dark"] .submission-actions .button:hover{background:#273548;color:#b4f0d0;border-color:#6b8f7c}
 body[data-theme="dark"] .execution-case{border-color:#374151}
 body[data-theme="dark"] .run-error{background:#3a2023;border-color:#734047;color:#ffc9c5}
 body[data-theme="dark"] .tutor-stage{border-color:#374151}
@@ -36,131 +56,8 @@ body[data-theme="dark"] .tutor-hint{background:#12372b;border-color:#24654b}
 body[data-theme="dark"] .learner-profile,body[data-theme="dark"] .tutor-history,body[data-theme="dark"] .tutor-history-item{border-color:#374151}
 body[data-theme="dark"] .status-passed{background:#12372b;color:#8ce0b7}
 body[data-theme="dark"] .status-failed,body[data-theme="dark"] .status-runtime_error,body[data-theme="dark"] .status-timed_out,body[data-theme="dark"] .status-infrastructure_error{background:#3a2023;color:#ffc9c5}
-.tutor-chat-log {
-  display: grid;
-  gap: 12px;
-  max-height: 480px;
-  overflow-y: auto;
-  margin: 18px 0;
-  padding: 4px;
-}
-
-.chat-message {
-  max-width: 88%;
-  padding: 12px 15px;
-  border: 1px solid #e6eaf0;
-  border-radius: 12px;
-  background: #f7f9fb;
-}
-
-.chat-message p {
-  margin: 6px 0;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.chat-message time {
-  color: #8992a1;
-  font-size: 11px;
-}
-
-.chat-student {
-  justify-self: end;
-  background: #e8f2ee;
-  border-color: #c8e4d6;
-}
-
-.chat-tutor {
-  justify-self: start;
-}
-
-.chat-empty {
-  color: #778194;
-  padding: 18px 4px;
-}
-
-.tutor-chat-form label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.tutor-chat-form textarea {
-  display: block;
-  width: 100%;
-  resize: vertical;
-  border: 1px solid #dce1e8;
-  border-radius: 8px;
-  padding: 12px;
-  font: 14px/1.5 'DM Sans', sans-serif;
-}
-
-.chat-form-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.chat-form-footer small {
-  color: #8992a1;
-}
-
-body[data-theme="dark"] .chat-message {
-  background: #17202b;
-  border-color: #374151;
-}
-
-body[data-theme="dark"] .chat-student {
-  background: #12372b;
-  border-color: #24654b;
-}
-
-body[data-theme="dark"] .tutor-chat-form textarea {
-  background: #17202b;
-  border-color: #4b5563;
-  color: #e6edf3;
-}
-
-@media (max-width: 640px) {
-  .chat-message {
-    max-width: 100%;
-  }
-
-  .chat-form-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-/* Outlined buttons with green text in the submission header */
-.submission-actions .button {
-  background: #fff;
-  color: #16865d;
-  border: 1px solid #dce1e8;
-}
-
-.submission-actions .button:hover {
-  background: #f0f8f4;
-  color: #10734f;
-  border-color: #9acdb8;
-}
-
-/* Match the outlined Light mode button in dark mode */
-body[data-theme="dark"] .submission-actions .button,
-body[data-theme="dark"] .submission-actions .button.secondary,
-body[data-theme="dark"] .submission-actions .button.danger,
-body[data-theme="dark"] .submission-actions .run-button {
-  background: #1f2937;
-  color: #8ce0b7;
-  border-color: #4b5563;
-}
-
-body[data-theme="dark"] .submission-actions .button:hover {
-  background: #273548;
-  color: #b4f0d0;
-  border-color: #6b8f7c;
-}
+body[data-theme="dark"] .chat-message{background:#17202b;border-color:#374151}
+body[data-theme="dark"] .chat-student{background:#12372b;border-color:#24654b}
+body[data-theme="dark"] .chat-context{color:#aab4c3}
+body[data-theme="dark"] .tutor-chat-form textarea,body[data-theme="dark"] .tutor-chat-form select{background:#17202b;border-color:#4b5563;color:#e6edf3}
+@media(max-width:640px){.chat-message{max-width:100%}.chat-form-footer{align-items:flex-start;flex-direction:column}}

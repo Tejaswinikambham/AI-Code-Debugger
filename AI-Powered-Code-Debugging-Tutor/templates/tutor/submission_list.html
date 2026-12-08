@@ -1,0 +1,58 @@
+{% extends 'tutor/base.html' %}
+{% block title %}My workspace · Debugging Tutor{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">YOUR WORKSPACE</p>
+    <h1>Hellooo {{ request.user.username }}!</h1>
+    <p class="muted">Organize problems by topic, or keep them independent.</p>
+  </div>
+  <div class="workspace-actions">
+    <a class="button secondary" href="{% url 'folder_create' %}">＋ New topic folder</a>
+    <a class="button" href="{% url 'submission_create' %}">＋ New submission</a>
+  </div>
+</section>
+
+<section class="workspace-section">
+  <div class="section-heading">
+    <h2>Topic folders</h2>
+    <span class="saved-label">One shared tutor chat per folder</span>
+  </div>
+  <div class="folder-grid">
+    {% for folder in folders %}
+      <a class="folder-card" href="{% url 'folder_detail' folder.pk %}">
+        <span class="folder-icon">▰</span>
+        <h3>{{ folder.name }}</h3>
+        {% if folder.description %}<p>{{ folder.description }}</p>{% endif %}
+        <span class="saved-label">{{ folder.submission_count }} problem{{ folder.submission_count|pluralize }}</span>
+      </a>
+    {% empty %}
+      <p class="muted">No topic folders yet. Create one to group related problems and share a tutor conversation.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="workspace-section">
+  <div class="section-heading"><h2>Independent submissions</h2></div>
+  {% if submissions %}
+    <section class="submission-list" aria-label="Independent submissions">
+      {% for submission in submissions %}
+        <a class="submission-card" href="{% url 'submission_detail' submission.pk %}">
+          <div class="card-top">
+            <span class="language">{{ submission.get_language_display }}</span>
+            <time>{{ submission.created_at|date:"M j, Y · g:i A" }}</time>
+          </div>
+          <h2>{{ submission.title }}</h2>
+          <p class="code-preview">{{ submission.code|truncatechars:140 }}</p>
+          <div class="card-bottom">
+            <span>{% if submission.test_cases_list.exists %}Test cases saved{% else %}No test cases yet{% endif %}</span>
+            <span class="arrow">Open submission →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </section>
+  {% else %}
+    <p class="muted">No independent submissions. New problems can be added to a folder or left independent.</p>
+  {% endif %}
+</section>
+{% endblock %}

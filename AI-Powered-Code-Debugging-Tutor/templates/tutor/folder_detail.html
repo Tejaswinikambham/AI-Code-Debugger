@@ -1,0 +1,111 @@
+{% extends 'tutor/base.html' %}
+{% block title %}{{ folder.name }} · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'home' %}">← Back to workspace</a>
+<section class="detail-heading folder-heading">
+  <div>
+    <p class="eyebrow">TOPIC FOLDER</p>
+    <h1>{{ folder.name }}</h1>
+    {% if folder.description %}<p class="muted">{{ folder.description }}</p>{% endif %}
+  </div>
+  <div class="submission-actions">
+    <a class="button" href="{% url 'submission_create' %}?folder={{ folder.pk }}">＋ Add problem</a>
+    <form method="post" action="{% url 'folder_delete' folder.pk %}" onsubmit="return confirm('Delete this folder? Its submissions will become independent problems and its shared chat will be removed.');">
+      {% csrf_token %}
+      <button class="button secondary" type="submit">Delete folder</button>
+    </form>
+  </div>
+</section>
+
+<p class="all-problems-link"><a href="{% url 'folder_problems' folder.pk %}">View saved problems in this folder →</a></p>
+
+{% if selected_submission %}
+  {% if run_results %}
+    <section class="detail-panel execution-results">
+      <div class="panel-heading">
+        <h2>Latest run: {{ selected_submission.title }}</h2>
+        <span class="saved-label">Saved results for the selected problem</span>
+      </div>
+      {% for result in run_results %}
+        <article class="execution-case">
+          <div class="execution-case-heading">
+            <h3>Test case {{ result.case_number|default:forloop.counter }}</h3>
+            <span class="run-status status-{{ result.status }}">{{ result.status|title }}</span>
+          </div>
+          {% if result.error %}<p class="run-error-text">{{ result.error }}</p>{% endif %}
+          {% if result.output %}<p class="result-label">Program output</p><pre class="test-block">{{ result.output }}</pre>{% endif %}
+          {% if result.expected_output %}<p class="result-label">Expected output</p><pre class="test-block">{{ result.expected_output }}</pre>{% endif %}
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <section class="detail-panel tutor-panel">
+    <div class="panel-heading">
+      <h2>Chat for {{ folder.name }}</h2>
+      <span class="saved-label">One shared tutor conversation for this folder</span>
+    </div>
+    <p class="muted">Choose the problem you want to discuss. The tutor also knows the other problem titles in this folder.</p>
+
+    <details class="learner-profile">
+      <summary>Personalize your tutor</summary>
+      <form method="post" action="{% url 'submission_profile_save' selected_submission.pk %}" class="profile-form">
+        {% csrf_token %}
+        <div class="field">
+          <label for="{{ profile_form.learning_goal.id_for_label }}">{{ profile_form.learning_goal.label }}</label>
+          {{ profile_form.learning_goal }}<small>{{ profile_form.learning_goal.help_text }}</small>{{ profile_form.learning_goal.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ profile_form.experience_level.id_for_label }}">{{ profile_form.experience_level.label }}</label>
+          {{ profile_form.experience_level }}{{ profile_form.experience_level.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ profile_form.hint_style.id_for_label }}">{{ profile_form.hint_style.label }}</label>
+          {{ profile_form.hint_style }}{{ profile_form.hint_style.errors }}
+        </div>
+        <button class="button secondary" type="submit">Save tutor preferences</button>
+      </form>
+    </details>
+
+    {% if chat_error %}<p class="run-message run-error" role="alert">{{ chat_error }}</p>{% endif %}
+
+    <div class="tutor-chat-log" aria-live="polite">
+      {% for message in chat_messages %}
+        <article class="chat-message chat-{{ message.role }}">
+          <strong>{% if message.role == "student" %}You{% else %}Tutor{% endif %}</strong>
+          {% if message.submission %}<span class="chat-context">About: {{ message.submission.title }}</span>{% endif %}
+          <p>{{ message.content }}</p>
+          <time>{{ message.created_at|date:"M j, Y · g:i A" }}</time>
+        </article>
+      {% empty %}
+        <p class="chat-empty">Ask a question about one of the problems in this folder.</p>
+      {% endfor %}
+    </div>
+
+    <form method="post" action="{% url 'folder_chat' folder.pk %}" class="tutor-chat-form">
+      {% csrf_token %}
+      <label for="folder-chat-submission">Problem to discuss</label>
+      <select id="folder-chat-submission" name="submission_id" required>
+        {% for item in submissions %}
+          <option value="{{ item.pk }}" {% if item.pk == selected_submission.pk %}selected{% endif %}>
+            {{ item.title }} — {{ item.get_language_display }}
+          </option>
+        {% endfor %}
+      </select>
+      <label for="folder-chat-message">Your message</label>
+      <textarea id="folder-chat-message" name="message" rows="3" maxlength="4000" required placeholder="Ask about this problem or a concept from the folder…"></textarea>
+      <div class="chat-form-footer">
+        <small>Chat does not run code; use Run code on a problem page first.</small>
+        <button class="button tutor-button" type="submit">Send message</button>
+      </div>
+    </form>
+  </section>
+{% else %}
+  <section class="empty-state">
+    <div class="empty-icon">{ }</div>
+    <h2>Add your first problem</h2>
+    <p>Once this folder has a submission, its shared tutor chat will appear here.</p>
+    <a class="button" href="{% url 'submission_create' %}?folder={{ folder.pk }}">Add problem</a>
+  </section>
+{% endif %}
+{% endblock %}

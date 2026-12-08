@@ -1,0 +1,26 @@
+{% extends 'tutor/base.html' %}
+{% block title %}New topic folder · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'home' %}">← Back to workspace</a>
+<section class="form-heading">
+  <p class="eyebrow">ORGANIZE YOUR WORK</p>
+  <h1>Create a topic folder</h1>
+  <p class="muted">Group related problems here and discuss them in one shared tutor chat.</p>
+</section>
+<form method="post" class="submission-form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="error-box">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="field">
+    <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+    {{ form.name }}{{ form.name.errors }}
+  </div>
+  <div class="field">
+    <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+    {{ form.description }}{{ form.description.errors }}
+  </div>
+  <div class="form-actions">
+    <a class="button secondary" href="{% url 'home' %}">Cancel</a>
+    <button class="button" type="submit">Create folder</button>
+  </div>
+</form>
+{% endblock %}

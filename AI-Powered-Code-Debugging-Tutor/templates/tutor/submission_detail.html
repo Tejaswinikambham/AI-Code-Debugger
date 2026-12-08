@@ -1,0 +1,109 @@
+{% extends 'tutor/base.html' %}
+{% block title %}{{ submission.title }} · Debugging Tutor{% endblock %}
+{% block content %}
+<a class="back-link" href="{% if submission.folder_id %}{% url 'folder_problems' submission.folder_id %}{% else %}{% url 'home' %}{% endif %}">{% if submission.folder_id %}← Back to saved problems{% else %}← Back to workspace{% endif %}</a>
+<section class="detail-heading">
+  <div>
+    <p class="eyebrow">{% if submission.folder %}{{ submission.folder.name }}{% else %}INDEPENDENT PROBLEM{% endif %}</p>
+    <h1>{{ submission.title }}</h1>
+    <p class="muted">{{ submission.get_language_display }} <span class="dot">·</span> Saved {{ submission.created_at|date:"M j, Y · g:i A" }}</p>
+  </div>
+  <div class="submission-actions">
+    {% if submission.language == "python" or submission.language == "c" or submission.language == "cpp" or submission.language == "java" %}
+      <form method="post" action="{% url 'submission_run' submission.pk %}" class="run-form">
+        {% csrf_token %}<button class="button run-button" type="submit">▶ Run code</button>
+      </form>
+    {% else %}
+      <span class="run-unavailable">Code execution is not available for this language yet</span>
+    {% endif %}
+    <a class="button secondary" href="{% url 'submission_edit' submission.pk %}">Edit</a>
+    <a class="button danger" href="{% url 'submission_delete' submission.pk %}">Delete</a>
+  </div>
+</section>
+
+{% if run_error %}
+  <section class="run-message run-error" role="alert"><strong>Could not run code.</strong> {{ run_error }}</section>
+{% endif %}
+
+{% if run_results %}
+  <section class="detail-panel execution-results">
+    <div class="panel-heading"><h2>Latest run results</h2><span class="saved-label">Saved for this code version</span></div>
+    {% for result in run_results %}
+      <article class="execution-case">
+        <div class="execution-case-heading">
+          <h3>Test case {{ result.case_number|default:forloop.counter }}</h3>
+          <span class="run-status status-{{ result.status }}">{{ result.status|title }}</span>
+        </div>
+        {% if result.error %}<p class="run-error-text">{{ result.error }}</p>{% endif %}
+        {% if result.output %}<p class="result-label">Program output</p><pre class="test-block">{{ result.output }}</pre>{% endif %}
+        {% if result.expected_output %}<p class="result-label">Expected output</p><pre class="test-block">{{ result.expected_output }}</pre>{% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% if submission.folder %}
+  <section class="detail-panel tutor-panel">
+    <div class="panel-heading"><h2>Folder tutor chat</h2><span class="saved-label">Shared with {{ submission.folder.name }}</span></div>
+    <p class="muted">This problem uses the shared tutor conversation for its topic folder.</p>
+    <a class="button tutor-button" href="{% url 'folder_detail' submission.folder.pk %}?submission={{ submission.pk }}">Open folder chat</a>
+  </section>
+{% else %}
+  <section class="detail-panel tutor-panel">
+    <div class="panel-heading"><h2>Chat with your tutor</h2><span class="saved-label">Conversation saved for this problem</span></div>
+    <p class="muted">Ask a question about your code. Chat uses saved run results when available and does not run code itself.</p>
+
+    <details class="learner-profile">
+      <summary>Personalize your tutor</summary>
+      <form method="post" action="{% url 'submission_profile_save' submission.pk %}" class="profile-form">
+        {% csrf_token %}
+        <div class="field"><label for="{{ profile_form.learning_goal.id_for_label }}">{{ profile_form.learning_goal.label }}</label>{{ profile_form.learning_goal }}<small>{{ profile_form.learning_goal.help_text }}</small>{{ profile_form.learning_goal.errors }}</div>
+        <div class="field"><label for="{{ profile_form.experience_level.id_for_label }}">{{ profile_form.experience_level.label }}</label>{{ profile_form.experience_level }}{{ profile_form.experience_level.errors }}</div>
+        <div class="field"><label for="{{ profile_form.hint_style.id_for_label }}">{{ profile_form.hint_style.label }}</label>{{ profile_form.hint_style }}{{ profile_form.hint_style.errors }}</div>
+        <button class="button secondary" type="submit">Save tutor preferences</button>
+      </form>
+    </details>
+
+    {% if chat_error %}<p class="run-message run-error" role="alert">{{ chat_error }}</p>{% endif %}
+    <div class="tutor-chat-log" aria-live="polite">
+      {% for message in chat_messages %}
+        <article class="chat-message chat-{{ message.role }}">
+          <strong>{% if message.role == "student" %}You{% else %}Tutor{% endif %}</strong>
+          <p>{{ message.content }}</p>
+          <time>{{ message.created_at|date:"M j, Y · g:i A" }}</time>
+        </article>
+      {% empty %}
+        <p class="chat-empty">Ask about a line of code, an error, or a programming idea you want to understand.</p>
+      {% endfor %}
+    </div>
+    <form method="post" action="{% url 'submission_chat' submission.pk %}" class="tutor-chat-form">
+      {% csrf_token %}
+      <label for="chat-message">Your message</label>
+      <textarea id="chat-message" name="message" rows="3" maxlength="4000" required placeholder="For example: Can you explain what this code does?"></textarea>
+      <div class="chat-form-footer"><small>Up to 4,000 characters</small><button class="button tutor-button" type="submit">Send message</button></div>
+    </form>
+  </section>
+{% endif %}
+
+<section class="detail-panel">
+  <div class="panel-heading"><h2>Source code</h2><span class="language">{{ submission.get_language_display }}</span></div>
+  <pre class="code-block"><code>{{ submission.code }}</code></pre>
+</section>
+
+{% if submission.test_cases %}
+  <section class="detail-panel"><div class="panel-heading"><h2>Additional notes</h2><span class="saved-label">Saved with submission</span></div><pre class="test-block">{{ submission.test_cases }}</pre></section>
+{% endif %}
+
+<section class="detail-panel">
+  <div class="panel-heading"><h2>Structured test cases</h2><span class="saved-label">Input and expected output</span></div>
+  {% for case in submission.test_cases_list.all %}
+    <article class="test-case-row">
+      <h3>Test case {{ forloop.counter }}</h3>
+      <p><strong>Input</strong></p><pre class="test-block">{{ case.input_data }}</pre>
+      <p><strong>Expected output</strong></p><pre class="test-block">{{ case.expected_output }}</pre>
+    </article>
+  {% empty %}
+    <p class="muted">No structured test cases have been added.</p>
+  {% endfor %}
+</section>
+{% endblock %}
